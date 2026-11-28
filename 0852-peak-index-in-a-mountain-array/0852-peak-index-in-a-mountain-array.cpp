@@ -3,13 +3,38 @@ public:
     int peakIndexInMountainArray(vector<int>& arr) {
         
         int n= arr.size();      
-        int i=0;
+        int low=0;
+        int high=n-1;
 
-        while(arr[i] < arr[i+1] && i<n-1)
+        while(low < high)
         {
-            i++;
-        }
-        return i;
+            int mid= low + (high-low)/2;
 
+            if(arr[mid] < arr[mid+1])
+                low=mid+1;
+            
+            else
+                high=mid;
+        }
+        return low;
+
+
+        
     }
 };
+
+// int low = 0;
+//         int high = arr.size() - 1;
+
+//         while(low < high) {
+
+//             int mid = low + (high - low) / 2;
+
+//             if(arr[mid] < arr[mid+1])
+//                 low = mid + 1;
+
+//             else
+//                 high = mid;
+//         }
+
+//         return low;
